@@ -15,6 +15,7 @@ while [[ $# -gt 0 ]]; do
     -h|--help)
       echo "Usage: ./install.sh [--target codex|antigravity|--antigravity] [--with-specialists]"
       echo "  --config-dir DIR --skill-dir DIR --guidance-name FILE: explicit core destinations"
+      echo "  --skill-dir sets the dev-flow path; UI skills are installed alongside it."
       echo "  --specialists-source DIR: use a Git checkout at the locked upstream commit"
       exit 0
       ;;
@@ -86,19 +87,48 @@ case "$guidance_name" in
     ;;
 esac
 
-for required in config/AGENTS.md skills/dev-flow/SKILL.md scripts/doctor.py scripts/specialists.py config/specialists.lock.json; do
+skills_parent="$(dirname "$skill_dir")"
+core_names=(dev-flow product-ui-ux frontend-design)
+core_dirs=("$skill_dir" "$skills_parent/product-ui-ux" "$skills_parent/frontend-design")
+case "$(basename "$skill_dir")" in
+  .|..|/|product-ui-ux|frontend-design)
+    echo "The dev-flow destination must be distinct from companion UI skills: $skill_dir" >&2
+    exit 1
+    ;;
+esac
+
+for required in config/AGENTS.md scripts/doctor.py scripts/specialists.py config/specialists.lock.json; do
   if [[ ! -f "$repo_dir/$required" ]]; then
     echo "Missing $required" >&2
     exit 1
   fi
 done
 
-mkdir -p "$config_dir" "$(dirname "$skill_dir")"
-# Do not replace a symlink or a non-directory with a skill tree.
-if [[ -L "$skill_dir" || ( -e "$skill_dir" && ! -d "$skill_dir" ) ]]; then
-  echo "Skill destination must be a regular directory: $skill_dir" >&2
-  exit 1
-fi
+backup_skills=false
+for index in "${!core_names[@]}"; do
+  name="${core_names[$index]}"
+  source_dir="$repo_dir/skills/$name"
+  destination="${core_dirs[$index]}"
+  if [[ ! -f "$source_dir/SKILL.md" ]]; then
+    echo "Missing $source_dir/SKILL.md" >&2
+    exit 1
+  fi
+  if [[ -L "$destination" || ( -e "$destination" && ! -d "$destination" ) ]]; then
+    echo "Skill destination must be a regular directory: $destination" >&2
+    exit 1
+  fi
+  replace_skill[$index]=true
+  if [[ -d "$destination" ]]; then
+    skill_link="$(find "$destination" -type l -print -quit)"
+    if [[ -z "$skill_link" ]] && diff -qr -x .DS_Store "$source_dir" "$destination" >/dev/null; then
+      replace_skill[$index]=false
+    else
+      backup_skills=true
+    fi
+  fi
+done
+
+mkdir -p "$config_dir" "$skills_parent"
 
 guidance_path="$config_dir/$guidance_name"
 legacy_rule="$config_dir/rules/AGENTS.md"
@@ -111,14 +141,8 @@ if [[ "$target_host" == "antigravity" && -f "$legacy_rule" && ! -L "$legacy_rule
   archive_legacy=true
 fi
 
-replace_skill=true
-if [[ -d "$skill_dir" ]] && skill_link="$(find "$skill_dir" -type l -print -quit)" && [[ -z "$skill_link" ]] &&
-    diff -qr -x .DS_Store "$repo_dir/skills/dev-flow" "$skill_dir" >/dev/null; then
-  replace_skill=false
-fi
-
 backup_dir=""
-if [[ "$archive_legacy" == true || ( "$replace_skill" == true && -d "$skill_dir" ) ]]; then
+if [[ "$archive_legacy" == true || "$backup_skills" == true ]]; then
   mkdir -p "$config_dir/backups"
   backup_dir="$(mktemp -d "$config_dir/backups/dev-flow-$(date +%Y%m%d-%H%M%S)-XXXXXX")"
   if [[ -f "$guidance_path" ]]; then
@@ -143,25 +167,30 @@ if [[ "$archive_legacy" == true ]]; then
   echo "Archived duplicate Antigravity rule: $backup_dir/antigravity-rules-AGENTS.md"
 fi
 
-if [[ "$replace_skill" == true ]]; then
-  stage="$(mktemp -d "$(dirname "$skill_dir")/.dev-flow-stage-XXXXXX")"
-  trap 'rm -rf "$stage"' EXIT
-  cp -R "$repo_dir/skills/dev-flow/." "$stage/"
-  if [[ -d "$skill_dir" ]]; then
-    mv "$skill_dir" "$backup_dir/dev-flow"
+for index in "${!core_names[@]}"; do
+  name="${core_names[$index]}"
+  destination="${core_dirs[$index]}"
+  if [[ "${replace_skill[$index]}" == false ]]; then
+    echo "Skill already matches: $destination"
+    continue
   fi
-  if ! mv "$stage" "$skill_dir"; then
-    if [[ -n "$backup_dir" && -d "$backup_dir/dev-flow" ]]; then
-      mv "$backup_dir/dev-flow" "$skill_dir"
+
+  stage="$(mktemp -d "$skills_parent/.$name-stage-XXXXXX")"
+  trap 'rm -rf "$stage"' EXIT
+  cp -R "$repo_dir/skills/$name/." "$stage/"
+  if [[ -d "$destination" ]]; then
+    mv "$destination" "$backup_dir/$name"
+  fi
+  if ! mv "$stage" "$destination"; then
+    if [[ -n "$backup_dir" && -d "$backup_dir/$name" ]]; then
+      mv "$backup_dir/$name" "$destination"
     fi
     exit 1
   fi
   trap - EXIT
-  test -f "$skill_dir/SKILL.md"
-  echo "Installed Dev Flow skill: $skill_dir"
-else
-  echo "Dev Flow skill already matches: $skill_dir"
-fi
+  test -f "$destination/SKILL.md"
+  echo "Installed $name: $destination"
+done
 
 if [[ -n "$backup_dir" ]]; then
   echo "Existing configuration backed up to: $backup_dir"

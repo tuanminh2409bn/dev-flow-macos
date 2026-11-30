@@ -1,4 +1,5 @@
 """Exercise installer behavior and skill reference integrity against isolated destinations."""
+import json
 import pathlib
 import re
 import subprocess
@@ -23,9 +24,9 @@ class InstallTests(unittest.TestCase):
             capture_output=True, text=True,
         )
 
-    def assert_skill_matches(self, destination=None):
+    def assert_skill_matches(self, destination=None, name="dev-flow"):
         dest = destination or self.skill
-        source = ROOT / "skills/dev-flow"
+        source = ROOT / "skills" / name
         expected = {p.relative_to(source): p.read_bytes()
                     for p in source.rglob("*") if p.is_file()}
         actual = {p.relative_to(dest): p.read_bytes()
@@ -37,6 +38,10 @@ class InstallTests(unittest.TestCase):
             result = self.run_install()
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assert_skill_matches()
+            for name in ("product-ui-ux", "frontend-design"):
+                destination = self.skill.parent / name
+                self.assertTrue((destination / "SKILL.md").is_file(), name)
+                self.assert_skill_matches(destination, name)
         self.assertEqual((self.config / "AGENTS.md").read_bytes(),
                          (ROOT / "config/AGENTS.md").read_bytes())
         self.assertFalse(list(self.config.glob("AGENTS.md.proposed-*")))
@@ -74,6 +79,8 @@ class InstallTests(unittest.TestCase):
         self.assertEqual((agy_config / "GEMINI.md").read_bytes(),
                          (ROOT / "config/AGENTS.md").read_bytes())
         self.assert_skill_matches(agy_skill)
+        for name in ("product-ui-ux", "frontend-design"):
+            self.assert_skill_matches(agy_skill.parent / name, name)
 
         custom = b"# Custom Antigravity rules\n"
         (agy_config / "GEMINI.md").write_bytes(custom)
@@ -97,6 +104,45 @@ class InstallTests(unittest.TestCase):
         self.assertNotEqual(self.run_install().returncode, 0)
         self.assertEqual(marker.read_text(), "unchanged")
         self.assertTrue(self.skill.is_symlink())
+
+    def test_companion_skill_upgrade_preserves_previous_files(self):
+        companion = self.skill.parent / "product-ui-ux"
+        companion.mkdir(parents=True)
+        (companion / "SKILL.md").write_text("Personal UI skill")
+        unrelated = self.skill.parent / "another-skill"
+        unrelated.mkdir()
+        (unrelated / "SKILL.md").write_text("Keep me")
+        result = self.run_install()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assert_skill_matches(companion, "product-ui-ux")
+        backups = list((self.config / "backups").glob("*/product-ui-ux/SKILL.md"))
+        self.assertEqual([path.read_text() for path in backups], ["Personal UI skill"])
+        self.assertEqual((unrelated / "SKILL.md").read_text(), "Keep me")
+
+    def test_companion_symlink_is_rejected_before_core_writes(self):
+        target = self.root / "other frontend skills"
+        target.mkdir()
+        self.skill.parent.mkdir()
+        (self.skill.parent / "frontend-design").symlink_to(target, target_is_directory=True)
+        self.assertNotEqual(self.run_install().returncode, 0)
+        self.assertFalse(self.config.exists())
+        self.assertFalse(self.skill.exists())
+        self.assertFalse(list(target.iterdir()))
+
+    def test_doctor_detects_companion_skill_drift(self):
+        result = self.run_install()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        skill = self.skill.parent / "product-ui-ux" / "SKILL.md"
+        self.assertTrue(skill.is_file())
+        skill.write_text("Modified after installation")
+        result = subprocess.run(
+            ["python3", str(ROOT / "scripts/doctor.py"), "--target", "codex",
+             "--config-dir", str(self.config), "--skill-dir", str(self.skill), "--json"],
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        checks = json.loads(result.stdout)[0]["checks"]
+        self.assertTrue(any(check["check"] == "product-ui-ux" and check["status"] == "FAIL" for check in checks))
 
     def test_antigravity_fresh_install_has_one_global_rule(self):
         result = self.run_install("--antigravity")

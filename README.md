@@ -1,6 +1,6 @@
 # Dev Flow for macOS — Codex & Antigravity App
 
-Personal development workflow with a primary `dev-flow` skill, global working agreements, and optional specialist skills selected on demand. It loads references for the affected stack and task.
+Personal development workflow with `dev-flow` for implementation and verification, `product-ui-ux` for designing and redesigning interfaces, `frontend-design` for art direction, global working agreements, and optional specialist skills selected on demand.
 
 This installer targets **Codex** and **Google Antigravity App/IDE** on macOS. Antigravity CLI has a separate configuration layout and is not installed by `--antigravity`.
 
@@ -29,10 +29,13 @@ Run both commands to configure both applications. Default destinations:
 | Component | Codex | Antigravity App |
 | --- | --- | --- |
 | Global guidance | `~/.codex/AGENTS.md` | `~/.gemini/config/GEMINI.md` |
-| Primary skill | `~/.agents/skills/dev-flow` | `~/.gemini/config/skills/dev-flow` |
+| Programming skill | `~/.agents/skills/dev-flow` | `~/.gemini/config/skills/dev-flow` |
+| UI/UX skills | `~/.agents/skills/{product-ui-ux,frontend-design}` | `~/.gemini/config/skills/{product-ui-ux,frontend-design}` |
 | Backups | `~/.codex/backups/` | `~/.gemini/config/backups/` |
 
-`CODEX_HOME` and `GEMINI_CONFIG_DIR` override the corresponding config directory. Codex's user skill directory remains `~/.agents/skills`. Explicit `--config-dir`, `--skill-dir`, and `--guidance-name` support isolated core tests and deliberate custom layouts; they do not change where a host discovers files.
+`CODEX_HOME` and `GEMINI_CONFIG_DIR` override the corresponding config directory. Codex's user skill directory remains `~/.agents/skills`. Use `--config-dir`, `--skill-dir`, and `--guidance-name` for isolated installs or custom layouts. `--skill-dir` sets the `dev-flow` destination and the two UI/UX skills go in sibling directories. Skill discovery follows each host's settings.
+
+Use `$product-ui-ux` in Codex or `/product-ui-ux` in Antigravity. Point the skill at the current project's `DESIGN.md`, brief, or approved mockup. It uses `frontend-design` when the visual direction is open and `dev-flow` for verification. [Reusable UI/UX prompt and optional tools](docs/coding-skills.md)
 
 Existing guidance that differs from the template is preserved; the installer writes a uniquely named `*.proposed-*` for review. Merge desired changes while keeping machine-specific rules. Codex's `AGENTS.override.md`, when present, takes precedence over `AGENTS.md`; doctor reports this override.
 
@@ -71,9 +74,9 @@ python3 scripts/doctor.py --require-specialists   # Both hosts with pinned speci
 python3 scripts/doctor.py --target codex --json   # Machine-readable report
 ```
 
-Doctor is read-only and returns a nonzero status for missing/changed skill files, missing active guidance or routing, duplicate global rules, broken bundle integrity, a disabled managed plugin, or missing Codex registration/cache. It verifies the managed bundle from this installer; it does not audit every third-party plugin on the machine. Custom guidance referencing `dev-flow` is reported for manual review.
+Doctor verifies the three core skills, active global guidance and the managed specialist bundle. It returns a nonzero status for missing or changed files, missing guidance or routing, duplicate global rules, a disabled managed plugin, or missing Codex registration/cache. Custom guidance referencing `dev-flow` is reported for manual review.
 
-After installation, open a new chat so global guidance is rebuilt. If a new plugin does not appear, restart the host when existing work permits. In Antigravity, check **Customizations → Installed** for `/dev-flow`, one global guidance entry, and the specialist plugin. In Codex, inspect `/skills` or the skill selector and `codex plugin list`. Doctor checks files and registration; the host's skill selector confirms discovery, and a real task is needed to test behavior.
+After installation, open a new chat so global guidance is rebuilt. If a new plugin does not appear, restart the host when existing work permits. In Antigravity, check **Customizations → Installed** for the three core skills, one global guidance entry, and the specialist plugin if installed. In Codex, inspect `/skills` or the skill selector and `codex plugin list`. Doctor checks files and registration. The host's skill selector confirms discovery, and a real task tests behavior.
 
 To update, run `git pull --ff-only` in this repository and repeat the install commands for **each** host you use. Include `--with-specialists` when updating the managed bundle, then run doctor. Preserve and review any guidance proposals. Do not overwrite an entire config file to restore one plugin.
 

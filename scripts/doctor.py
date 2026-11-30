@@ -30,17 +30,25 @@ def check_host(host, config, skill, require_specialists=False):
     def add(status, name, detail):
         checks.append({"status": status, "check": name, "detail": str(detail)})
 
-    source = ROOT / "skills/dev-flow"
-    try:
-        expected = file_hashes(source)
-        actual = file_hashes(skill)
-        changed = sorted(name for name in set(expected) | set(actual) if expected.get(name) != actual.get(name))
-        if changed:
-            add("FAIL", "core", "Missing, extra or changed skill files: " + ", ".join(changed))
-        else:
-            add("PASS", "core", "{} files match {}".format(len(expected), skill))
-    except (OSError, ValueError) as error:
-        add("FAIL", "core", error)
+    core_skills = {
+        "dev-flow": skill,
+        "product-ui-ux": skill.parent / "product-ui-ux",
+        "frontend-design": skill.parent / "frontend-design",
+    }
+    for name, destination in core_skills.items():
+        check = "core" if name == "dev-flow" else name
+        try:
+            if not destination.is_dir() or destination.is_symlink():
+                raise ValueError("Skill destination must be a regular directory: " + str(destination))
+            expected = file_hashes(ROOT / "skills" / name)
+            actual = file_hashes(destination)
+            changed = sorted(path for path in expected.keys() | actual.keys() if expected.get(path) != actual.get(path))
+            if changed:
+                add("FAIL", check, "Missing, extra or changed skill files: " + ", ".join(changed))
+            else:
+                add("PASS", check, "{} files match {}".format(len(expected), destination))
+        except (OSError, ValueError) as error:
+            add("FAIL", check, error)
 
     names = ["AGENTS.override.md", "AGENTS.md"] if host == "codex" else ["GEMINI.md", "AGENTS.md"]
     guidance = [config / name for name in names if (config / name).is_file() and (config / name).stat().st_size]

@@ -61,6 +61,8 @@ class SpecialistTests(unittest.TestCase):
     def prepare_host(self, host):
         self.config.mkdir()
         shutil.copytree(ROOT / "skills/dev-flow", self.core)
+        for name in ("product-ui-ux", "frontend-design"):
+            shutil.copytree(ROOT / "skills" / name, self.core.parent / name)
         name = "AGENTS.md" if host == "codex" else "GEMINI.md"
         shutil.copy2(ROOT / "config/AGENTS.md", self.config / name)
 
