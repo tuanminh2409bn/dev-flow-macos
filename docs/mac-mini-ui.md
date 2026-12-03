@@ -23,7 +23,7 @@ Codex trả về đủ 6 skill lập trình và thiết kế cùng 25 skill chuy
 | --- | --- | --- |
 | Chrome DevTools 1.13.0 | `list_pages` trả về trang trình duyệt. | App nạp 33 công cụ. Chạy thử lệnh stdio từ cấu hình bằng `list_pages` thành công. Có thêm `--isolated` để hai ứng dụng có thể chạy Chrome cùng lúc với hai hồ sơ riêng. |
 | shadcn 4.23.0 | Tìm thấy `button` trong registry `@shadcn`. | App nạp 7 công cụ. Chạy thử lệnh stdio từ cấu hình và tìm thấy cùng component. |
-| Figma từ xa | `whoami` xác nhận phiên đã đăng nhập. | Đã khai báo cùng endpoint. Tại thời điểm kiểm tra, app hiện **Authenticate** và Figma yêu cầu đăng nhập. |
+| Figma từ xa | `whoami` xác nhận phiên đã đăng nhập. | Đã xác thực trên cùng endpoint. Trong **MCP Servers**, app hiển thị **Sign out** và **51 tools enabled**. |
 
 [Bản ghi cấu hình của máy](../config/mac-mini-ui.json) lưu phiên bản Node, lệnh khởi chạy, tham số theo ứng dụng, endpoint Figma và dấu kiểm SHA-256 của ba skill bên ngoài. Khi đối chiếu với cấu hình đang chạy, thay `${HOME}` bằng đường dẫn thư mục người dùng. Dấu kiểm của mỗi cây skill được tính theo thứ tự đường dẫn tương đối, ghép đường dẫn UTF-8, một byte NUL và 32 byte SHA-256 của nội dung từng tệp, rồi lấy SHA-256 của toàn bộ chuỗi. Bỏ qua `.git`, `.DS_Store` và `__pycache__`.
 
