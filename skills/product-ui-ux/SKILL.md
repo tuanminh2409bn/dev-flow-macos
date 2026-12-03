@@ -18,5 +18,5 @@ description: Thiết kế, dựng mới hoặc làm lại giao diện web và mo
 
 ## Xác minh bản chạy
 
-- Dùng `dev-flow` để chọn kiểm tra theo stack. Với web, mở bản chạy bằng trình duyệt tích hợp của Antigravity hoặc Chrome DevTools nếu có. Xem ở kích thước đích và một kích thước hẹp hơn phù hợp. Thử tác vụ chính, các trạng thái quan trọng, bàn phím và lỗi console hoặc mạng khi liên quan. Với mobile, dùng simulator hoặc thiết bị sẵn có để kiểm thao tác, bàn phím và vùng an toàn.
+- Dùng các bước xác minh theo stack của `dev-flow`. Nếu đang làm theo `dev-flow`, tiếp tục từ bước xác minh của tác vụ hiện tại. Với web, mở bản chạy bằng trình duyệt tích hợp của Antigravity hoặc Chrome DevTools nếu có. Xem ở kích thước đích và một kích thước hẹp hơn phù hợp. Thử tác vụ chính, các trạng thái quan trọng, bàn phím và lỗi console hoặc mạng khi liên quan. Với mobile, dùng simulator hoặc thiết bị sẵn có để kiểm thao tác, bàn phím và vùng an toàn.
 - Chụp trước và sau khi làm lại giao diện nếu có bản chạy. Chạy lệnh dự án phù hợp với thay đổi. Khi giao kết quả, ghi màn, kích thước, luồng đã thử, ảnh và những phần còn chờ xác minh.

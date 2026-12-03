@@ -2,6 +2,8 @@
 
 Personal development workflow with `dev-flow` for implementation and verification, `product-ui-ux` for designing and redesigning interfaces, `frontend-design` for art direction, global working agreements, and optional specialist skills selected on demand.
 
+The [Mac mini M4 setup and verification record](docs/mac-mini-ui.md) lists the installed UI skills, MCP versions, and connection status for each app.
+
 This installer targets **Codex** and **Google Antigravity App/IDE** on macOS. Antigravity CLI has a separate configuration layout and is not installed by `--antigravity`.
 
 ## Prerequisites
@@ -35,7 +37,7 @@ Run both commands to configure both applications. Default destinations:
 
 `CODEX_HOME` and `GEMINI_CONFIG_DIR` override the corresponding config directory. Codex's user skill directory remains `~/.agents/skills`. Use `--config-dir`, `--skill-dir`, and `--guidance-name` for isolated installs or custom layouts. `--skill-dir` sets the `dev-flow` destination and the two UI/UX skills go in sibling directories. Skill discovery follows each host's settings.
 
-Use `$product-ui-ux` in Codex or `/product-ui-ux` in Antigravity. Point the skill at the current project's `DESIGN.md`, brief, or approved mockup. It uses `frontend-design` when the visual direction is open and `dev-flow` for verification. [Reusable UI/UX prompt and optional tools](docs/coding-skills.md)
+Start with `$dev-flow` in Codex or `/dev-flow` in Antigravity. Describe the screen and its main task, and include the project's `DESIGN.md`, brief, or approved mockup if available. For new screens and redesigns, `dev-flow` uses `product-ui-ux` for design and selects verification steps for the project's stack. [Reusable UI/UX prompt and optional tools](docs/coding-skills.md)
 
 Existing guidance that differs from the template is preserved; the installer writes a uniquely named `*.proposed-*` for review. Merge desired changes while keeping machine-specific rules. Codex's `AGENTS.override.md`, when present, takes precedence over `AGENTS.md`; doctor reports this override.
 

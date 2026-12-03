@@ -43,6 +43,8 @@ These are modular starting points, not a whitelist. When a monorepo mixes web an
 
 When building, redesigning, or making a material visual or interaction change, read [UI implementation and verification](references/ui-ux.md) alongside the relevant stack reference. For small UI fixes, check the affected state and viewport in proportion to the change.
 
+For a new screen or a redesign, use the installed `product-ui-ux` skill to work through the user flow and screen states. Continue with the implementation and verification steps here.
+
 ## Spend context where it changes decisions
 
 - Search filenames/symbols first; read the changed path, relevant callers/types/tests, and one established example. Stop discovery once the next decision is supported.

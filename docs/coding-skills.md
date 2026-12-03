@@ -16,7 +16,7 @@ Use the publisher's installation instructions and select the intended host for o
 
 ## Use in a project
 
-Open the project root. Select `$product-ui-ux` in Codex or `/product-ui-ux` in Antigravity, then add the brief below. Keep project-specific branding, product rules, workflows and regression cases in the project's own `DESIGN.md`, `AGENTS.md`, or related documentation.
+Open the project root. Start with `$dev-flow` in Codex or `/dev-flow` in Antigravity and describe the work in your own words. For a new screen or redesign, this entry point brings in `product-ui-ux`. You can also select that skill directly. Keep project-specific branding, product rules, workflows and regression cases in the project's own `DESIGN.md`, `AGENTS.md`, or related documentation.
 
 > Build or redesign [screens] for [users] who need to [primary task] on [devices]. Read the workspace guidance and the existing design system or approved mockup. Use one representative screen to establish the visual direction and reusable patterns. Integrate against the current data and permissions. Verify the main task and its loading, empty, error and retry states on the target devices. Report the screens verified and include before-and-after captures for an existing UI.
 

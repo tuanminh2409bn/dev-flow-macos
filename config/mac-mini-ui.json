@@ -1,0 +1,50 @@
+{
+  "asOf": "2026-12-03",
+  "node": "v24.22.3",
+  "localSkillTrees": {
+    "design-taste-frontend": {
+      "sha256": "d4198c3645f2c86c6b0e08143f2446e7055c06337ed85723f255ced503fc1f17"
+    },
+    "impeccable": {
+      "sha256": "b6a2b7d5aa4d3b2b13a27037171c919b7a3db486bc4f4ff6d5048fa1930f5e54"
+    },
+    "ui-ux-pro-max": {
+      "sha256": "a1d10526f2758d9e9d1fdd345298ce0f1d00702f03c563f24c26723e28132345"
+    }
+  },
+  "antigravitySharedSkills": {
+    "path": "${HOME}/.agents/skills",
+    "include_only": [
+      "design-taste-frontend",
+      "impeccable",
+      "ui-ux-pro-max"
+    ]
+  },
+  "mcpServers": {
+    "chrome-devtools": {
+      "package": "chrome-devtools-mcp",
+      "version": "1.13.0",
+      "command": "${HOME}/.local/share/dev-flow-ui/node/bin/node",
+      "args": [
+        "${HOME}/.local/share/dev-flow-ui/packages/node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js",
+        "--no-usage-statistics",
+        "--headless"
+      ],
+      "antigravityExtraArgs": [
+        "--isolated"
+      ]
+    },
+    "shadcn": {
+      "package": "shadcn",
+      "version": "4.23.0",
+      "command": "${HOME}/.local/share/dev-flow-ui/node/bin/node",
+      "args": [
+        "${HOME}/.local/share/dev-flow-ui/packages/node_modules/shadcn/dist/index.js",
+        "mcp"
+      ]
+    },
+    "figma": {
+      "url": "https://mcp.figma.com/mcp"
+    }
+  }
+}
