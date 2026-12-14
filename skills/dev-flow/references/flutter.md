@@ -41,4 +41,4 @@ Use existing scripts when available. Otherwise select the smallest applicable pr
 5. An integration or runtime smoke test for navigation, plugins, platform channels, persistence, networking, or lifecycle behavior.
 6. Build only affected targets: web, Android, iOS, macOS, Windows, or Linux. Do not build every platform by default.
 
-For Flutter Web runtime or visual behavior, use browser testing only when static checks and widget tests cannot prove the outcome.
+For material Flutter Web visual, navigation or interaction changes, exercise the rendered build in an available target browser per [Web and Mobile UI](ui-ux.md). Check affected browser behaviors such as refresh, focus and file transfers. If blocked, report browser verification as pending even when widget tests pass.

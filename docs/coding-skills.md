@@ -20,10 +20,8 @@ Open the project root. Start with `$dev-flow` in Codex or `/dev-flow` in Antigra
 
 > Build or redesign [screens] for [users] who need to [primary task] on [devices]. Read the workspace guidance and the existing design system or approved mockup. Use one representative screen to establish the visual direction and reusable patterns. Integrate against the current data and permissions. Verify the main task and its loading, empty, error and retry states on the target devices. Report the screens verified and include before-and-after captures for an existing UI.
 
-## Optional MCP tools
+## Runtime verification
 
-- Use Antigravity's [browser](https://antigravity.google/docs/browser) or [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) for live rendering, screenshots, console and network inspection.
-- Connect [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/) when an approved Figma file is the design reference and the host is supported.
-- Connect [shadcn MCP](https://ui.shadcn.com/docs/mcp) for compatible component registries when the project uses shadcn/ui.
+Use the available host browser, project browser tests or [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) for live rendering, screenshots, console and network inspection. For mobile use an available simulator, emulator or device. Compare a redesign at the same viewport, state, content and theme.
 
-Use the host's settings for MCP. The installer handles portable skill files and global guidance.
+Use approved exports and project components. Core installation does not configure MCP servers. Consult the [workflow](agents-workflow.md) before reporting which targets are ready.

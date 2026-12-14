@@ -8,7 +8,7 @@ description: Thiết kế, dựng mới hoặc làm lại giao diện web và mo
 ## Hiểu dự án
 
 - Đọc chỉ dẫn workspace và `DESIGN.md` hoặc tài liệu sản phẩm nếu có. Xác định người dùng, tác vụ chính, thiết bị và các màn bị ảnh hưởng. Kiểm tra hệ component, token, tài sản, mẫu tương tự và cách chạy hiện có.
-- Nếu có Figma, mockup hoặc ảnh đã duyệt, dùng thiết kế đó làm chuẩn cho phần nhìn thấy. Với màn hiện có, xem bản đang chạy hoặc ảnh đủ mới để ghi lại trạng thái và hành vi cần giữ. Khi hướng thiết kế còn mở, dùng `frontend-design` để chọn bố cục, typography, màu và mật độ phù hợp với sản phẩm.
+- Nếu có bản xuất thiết kế, mockup hoặc ảnh đã duyệt, dùng thiết kế đó làm chuẩn cho phần nhìn thấy. Với màn hiện có, xem bản đang chạy hoặc ảnh đủ mới để ghi lại trạng thái và hành vi cần giữ. Khi cần chọn phong cách, theo hướng dẫn trong `dev-flow/references/ui-ux.md`. Nếu đã có quyết định thiết kế, dùng lại quyết định đó.
 
 ## Xây một hệ thiết kế nhất quán
 
@@ -18,5 +18,5 @@ description: Thiết kế, dựng mới hoặc làm lại giao diện web và mo
 
 ## Xác minh bản chạy
 
-- Dùng các bước xác minh theo stack của `dev-flow`. Nếu đang làm theo `dev-flow`, tiếp tục từ bước xác minh của tác vụ hiện tại. Với web, mở bản chạy bằng trình duyệt tích hợp của Antigravity hoặc Chrome DevTools nếu có. Xem ở kích thước đích và một kích thước hẹp hơn phù hợp. Thử tác vụ chính, các trạng thái quan trọng, bàn phím và lỗi console hoặc mạng khi liên quan. Với mobile, dùng simulator hoặc thiết bị sẵn có để kiểm thao tác, bàn phím và vùng an toàn.
-- Chụp trước và sau khi làm lại giao diện nếu có bản chạy. Chạy lệnh dự án phù hợp với thay đổi. Khi giao kết quả, ghi màn, kích thước, luồng đã thử, ảnh và những phần còn chờ xác minh.
+- Với màn cần thiết kế lại, chụp bản chạy trước khi sửa nếu có thể. Sau khi sửa, so sánh cùng dữ liệu, trạng thái và kích thước.
+- Theo quy trình kiểm thử của `dev-flow/references/ui-ux.md` và tài liệu nền tảng tương ứng. Nếu đang chạy trong `dev-flow`, tiếp tục từ bước hiện tại. Báo cáo màn, kích thước hoặc thiết bị, luồng đã thử, ảnh và phần còn chờ xác minh.

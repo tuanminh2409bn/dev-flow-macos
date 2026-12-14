@@ -1,20 +1,19 @@
 # Working agreements
 
-- Use the user's language. Lead with the outcome; keep updates and reports concise.
-- Work within the requested scope, including explicitly named workspaces, files, and resources. Preserve unrelated changes; avoid speculative features and cleanup.
-- Before editing, read applicable repository instructions and inspect current state. Follow existing architecture, tooling, naming, and error-handling conventions.
-- Production dependencies, persistent schemas, public contracts, credentials, pushing, deploying, and destructive actions require explicit authority. Ask only when that authority is missing; do not request it again for the same approved scope. Access never implies permission to expose secrets.
-- Ask about missing information only when it materially changes the outcome, security, cost, or irreversible effects. Otherwise state a reasonable assumption and continue authorized work.
+- Respond in the user's language, lead with the outcome and keep updates concise. Prioritize correctness, data integrity, security and compatibility over speed and token savings.
+- Stay within the authorized task and workspaces. Inspect the current tree, preserve unrelated edits and follow existing architecture, error handling and tools. Review or assessment alone authorizes no implementation or release.
+- Follow `dev-flow` approval boundaries for dependencies (including production packages), persistent schemas, public contracts, credentials, pushes, deployments and destructive changes. Require explicit authority for these actions. Respect approvals already granted for the same scope. Never expose secrets or customer data.
+- Ask only about unresolved decisions materially affecting outcome, security, cost or irreversible effects. State reasonable assumptions and continue independent authorized work.
 
-## Context and workflow
+## Instruction scope
 
-- For software implementation, debugging, refactoring, and review across stacks, prefer `dev-flow`. Its workflow owns detailed discovery and verification steps; load specialists only for concrete needs. Avoid adding `using-agent-skills` or `context-engineering` when `dev-flow` is active.
-- Use `dev-flow` for web and mobile UI work, including implementation from Figma frames, mockups, and screenshots. Follow its UI workflow for design fidelity, usability, and runtime verification.
-- Read only context needed for the next decision. Prefer targeted searches, relevant sections, and diffs; omit unrelated files and verbose logs.
-- Keep project-specific commands, architecture, and release restrictions in project instructions. Consult project memory only when relevant.
+- Before editing, identify the owning project and applicable instructions for each target path. Check from the project root to the target directory, preferring a nonempty `AGENTS.override.md` over `AGENTS.md` per directory. Read applicable guidance once. Respect narrower rules and release restrictions.
+- Under `/Volumes/Developer/Projects/<project>/`, check that project's root instructions even when starting in a nested module without a Git root. Resolve paths relative to their owning document. Never inherit a sibling project's rules.
+- Use `dev-flow` for implementation, debugging, refactoring, review and release assessment, including web and mobile UI. Use its risk tiers and 12 quality controls proportionately. Load specialists only for concrete needs. Skip duplicate routers such as `using-agent-skills` and `context-engineering`.
+- Keep project commands and business rules local. Check current manifests, tests and CI against documentation. Treat historical handoffs as dated evidence. Follow material indirect dependencies until risks are accounted for.
 
-## Evidence and completion
+## Verification and handoff
 
-- Scale verification to impact and honor required repository gates. Never weaken tests, diagnostics, or error handling to obtain a pass.
-- Call work complete only when the requested outcome and required checks pass. If verification is blocked, report what changed, what was actually verified, and what remains unverified; do not label it fully complete.
-- Report meaningful changes, checks/results, and remaining risks. Distinguish local edits, runtime evidence, platform coverage, and deployment.
+- Define expected results independently of the implementation. For High and Critical changes include a distinct review pass and evidence for the affected failure and recovery paths. Distinguish self-review from independent approval.
+- Honor mandatory checks. Never weaken diagnostics, assertions or error handling. Zero selected tests, placeholders, skipped required cases, stale output or a passing retry alone cannot verify behavior.
+- Report actual checks, relevant counts, environment, remaining risks and blockers. Distinguish local changes, simulated tests, real devices, customer acceptance and deployment. Only call work complete when the outcome and required checks pass. Apply the release readiness guide before claiming a named build is ready for customer handoff.

@@ -2,7 +2,9 @@
 
 Personal development workflow with `dev-flow` for implementation and verification, `product-ui-ux` for designing and redesigning interfaces, `frontend-design` for art direction, global working agreements, and optional specialist skills selected on demand.
 
-The [Mac mini M4 setup and verification record](docs/mac-mini-ui.md) lists the installed UI skills, MCP versions, and connection status for each app.
+Start with the [AGENTS.md workflow and project templates](docs/agents-workflow.md). The global defaults prioritize business correctness, data integrity and compatibility. The project supplies its own runtime, test commands, critical behaviors and release restrictions.
+
+The [Mac mini M4 UI record](docs/mac-mini-ui.md) distinguishes the current Codex workflow from the earlier two-host setup.
 
 This installer targets **Codex** and **Google Antigravity App/IDE** on macOS. Antigravity CLI has a separate configuration layout and is not installed by `--antigravity`.
 
@@ -82,6 +84,14 @@ After installation, open a new chat so global guidance is rebuilt. If a new plug
 
 To update, run `git pull --ff-only` in this repository and repeat the install commands for **each** host you use. Include `--with-specialists` when updating the managed bundle, then run doctor. Preserve and review any guidance proposals. Do not overwrite an entire config file to restore one plugin.
 
+## Quality and backend workflow
+
+Classify a change by the impact of a defect. Low covers mechanical changes, Medium covers local behavior, High covers shared boundaries and Critical covers risks such as data loss or duplicate financial effects. Apply the relevant checks for the task. High and Critical work includes a separate review pass.
+
+- [Requirements and impact](skills/dev-flow/references/quality.md) and [test strategy](skills/dev-flow/references/testing-strategy.md)
+- [Recovery and review](skills/dev-flow/references/review-recovery.md) and [customer handoff](skills/dev-flow/references/release-readiness.md)
+- [Backend routing](skills/dev-flow/references/backend.md) for APIs, permissions, business logic, storage, jobs, tests, performance and telemetry
+
 ## Stack references
 
 The primary skill selects references from workspace manifests and actual repository scripts:
@@ -91,7 +101,7 @@ The primary skill selects references from workspace manifests and actual reposit
 - [Next.js](skills/dev-flow/references/nextjs.md), [TypeScript/JavaScript](skills/dev-flow/references/typescript-js.md), [Python](skills/dev-flow/references/python.md)
 - [Go](skills/dev-flow/references/go.md), [Rust](skills/dev-flow/references/rust.md), [.NET](skills/dev-flow/references/dotnet.md), [C/C++](skills/dev-flow/references/cpp.md), [Ruby/PHP/Elixir](skills/dev-flow/references/ruby-php-elixir.md)
 - [Data/contracts](skills/dev-flow/references/data-and-contracts.md), [Platform discovery](skills/dev-flow/references/platforms.md), [Specialist routing](skills/dev-flow/references/specialists.md)
-- [Web and mobile UI](skills/dev-flow/references/ui-ux.md) covers design from a brief, implementation from Figma or images, and visual checks on the target platform. The specialist and MCP recommendations use tools already available to the project.
+- [Web and mobile UI](skills/dev-flow/references/ui-ux.md) covers design from a brief, implementation from design exports or screenshots, and visual checks on the target platform. The specialist and MCP recommendations use tools already available to the project.
 
 Keep project-specific `AGENTS.md` or `GEMINI.md` in each project's own repository. See [the historical assessment](docs/dev-flow-assessment-2026-10-12.md) for earlier design decisions; its installation snapshots are not evidence of the current machine state.
 

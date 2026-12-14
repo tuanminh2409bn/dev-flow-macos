@@ -1,5 +1,13 @@
 # Bộ công cụ UI trên Mac mini M4
 
+## Quy trình Codex ngày 14 tháng 12 năm 2026
+
+Dùng [hướng dẫn toàn cục](../config/AGENTS.md) cùng [quy trình theo dự án](agents-workflow.md). Với UI, gửi bản xuất thiết kế hoặc ảnh đã duyệt, tái sử dụng thành phần của dự án và kiểm tra bản chạy với trình duyệt sẵn có, Chrome DevTools hoặc thiết bị đích. Đã gỡ Figma MCP và shadcn MCP khỏi Codex. Trình cài của kho không cài MCP.
+
+## Hồ sơ lịch sử ngày 3 tháng 12 năm 2026
+
+Phần dưới và [bản ghi JSON](../config/mac-mini-ui.json) mô tả lần kiểm tra cũ. Không dùng chúng để suy ra trạng thái hiện tại, khôi phục kết nối hay cấp quyền. Không kiểm tra lại bản cài Antigravity trong lần cập nhật Codex này.
+
 Kiểm tra ngày 3 tháng 12 năm 2026 trên macOS 26.7.2 (25G332), Apple M4. Codex chạy trong ứng dụng ChatGPT 26.1123.92249 với CLI 0.173.0-alpha.4.1. Antigravity App dùng bản 2.37.0.
 
 ## Bắt đầu một tác vụ

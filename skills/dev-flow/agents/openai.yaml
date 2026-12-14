@@ -1,4 +1,4 @@
 interface:
   display_name: "Dev Flow"
-  short_description: "Implement and verify across stacks efficiently"
-  default_prompt: "Use $dev-flow to complete this software task efficiently with minimal context."
+  short_description: "Ưu tiên code đúng nghiệp vụ và kiểm chứng kết quả"
+  default_prompt: "Dùng $dev-flow để thực hiện yêu cầu, kiểm tra tính đúng đắn, lỗi hồi quy và báo rõ phần chưa xác minh."

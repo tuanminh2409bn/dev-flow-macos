@@ -12,8 +12,21 @@ Use this reference for the affected package that declares `expo` or `react-nativ
 
 - Use the existing native primitives, theme, and navigation conventions. Apply safe-area insets and keyboard avoidance using the approach already established in the app.
 - Check platform text scaling, accessibility labels and roles, touch targets, and Android back behavior or iOS gestures where they affect the flow. Preserve reduced-motion preferences for animated interactions.
-- For Expo projects, use `expo-native-ui` for native screen patterns or `expo-design-system` for theming and tokens when the relevant skill is available. Follow [Web and Mobile UI](ui-ux.md) when implementing a new screen or a material UI change.
+- Follow [Web and Mobile UI](ui-ux.md) for new screens or material UI changes.
+
+## Select Expo guidance
+
+For Expo projects, load only the available skill that addresses the current decision. Preserve the project's stack and dependency approvals.
+
+| Decision | Skill |
+| --- | --- |
+| Native screen layout and platform conventions | `expo-native-ui` |
+| Themes, typography and shared tokens | `expo-design-system` |
+| SwiftUI or Compose controls via `@expo/ui` | `expo-ui` |
+| Motion, gestures, transitions or haptics | `expo-animation` |
+| Expo Router routes, stacks, tabs and deep links | `expo-router` |
+| Requests, cache, retries and offline states | `expo-data-fetching` |
 
 ## Verify on the affected platform
 
-Run the project's configured checks, then launch the affected route in the project's simulator, emulator, or local test device. Exercise navigation and the relevant loading, error, or recovery states. If iOS and Android are both affected, verify each available platform and list any missing coverage. Use the project's authorized local workflow for development builds and native dependencies.
+Run the project's configured checks, then launch the affected route in the project's simulator, emulator, or local test device. Exercise navigation and the relevant loading, error, or recovery states. If iOS and Android are both affected, verify each available platform and list any missing coverage. Use the project's authorized local workflow for development builds and native dependencies. On macOS, prefer local iOS Simulator or Android Emulator. Use `eas-simulator` only for authorized remote Expo simulator sessions. Confirm any unapproved uploads or charges before proceeding.
