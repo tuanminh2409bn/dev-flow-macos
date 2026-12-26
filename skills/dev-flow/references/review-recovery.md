@@ -16,7 +16,7 @@ Check the recovered state through a fresh session, restart or independent read w
 
 ## Separate review for High and Critical changes
 
-Use `code-review-and-quality` when available. Start a distinct review pass from the original requirements and final diff including tests, configuration and newly added files. Treat the implementation plan as a hypothesis. Reuse an actual requested review when it already covers the same final version.
+Use `code-review-and-quality` when requested or a specific review gap needs it. Always perform this review for High and Critical changes. Start a distinct review pass from the original requirements and final diff including tests, configuration and newly added files. Treat the implementation plan as a hypothesis. Reuse an actual requested review when it already covers the same final version.
 
 1. Try to disprove the highest-impact claim. Trace a counterexample through each affected layer. Check denied access, stale data, partial failure, compatibility and concurrent actions where relevant.
 2. Review correctness, readability, architecture, security and performance. Look for accidental behavior changes, bypassed checks, ignored errors, unbounded work, unsafe defaults and leaked resources.

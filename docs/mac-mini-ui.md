@@ -1,5 +1,27 @@
 # Bộ công cụ UI trên Mac mini M4
 
+<a id="shared-skills"></a>
+## Dùng chung skill giữa Codex và Antigravity
+
+Trên máy dùng chung, giữ `dev-flow` và `product-ui-ux` tại `~/.agents/skills`. Trong `~/.gemini/config/skills.json`, thêm hai tên này vào `include_only` của mục trỏ đến thư mục đó. Giữ các tên khác và mọi cấu hình riêng. Ví dụ tối thiểu cho [cấu hình chia sẻ của Antigravity](https://antigravity.google/docs/customization-discovery/)
+
+```json
+{
+  "entries": [
+    {
+      "path": "~/.agents/skills",
+      "include_only": ["dev-flow", "product-ui-ux"]
+    }
+  ]
+}
+```
+
+Kiểm tra và sao lưu hai bản riêng nếu có trong `~/.gemini/config/skills` trước khi chuyển chúng ra ngoài thư mục này. Bản riêng có thể che bản dùng chung. Giữ nguyên `frontend-design` và các skill khác.
+
+Sau khi cập nhật repo, chạy `./install.sh` một lần cho nguồn chung. Đối chiếu `config/AGENTS.md` với `~/.codex/AGENTS.md` và `~/.gemini/config/GEMINI.md` riêng, giữ quy tắc cá nhân. Không chạy lại lệnh cài Antigravity mặc định trong cấu hình dùng chung vì lệnh đó tạo bản riêng.
+
+Dùng `python3 scripts/doctor.py --target codex` để kiểm tra nguồn chung. Khi dùng `--target antigravity --skill-dir "$HOME/.agents/skills/dev-flow"`, doctor kiểm tra cả ba skill tại thư mục chung. Kiểm tra thêm `frontend-design` riêng nếu có và xác nhận các skill trong **Customizations → Installed**. Doctor không xác nhận ứng dụng đã nạp manifest.
+
 ## Quy trình Codex ngày 14 tháng 12 năm 2026
 
 Dùng [hướng dẫn toàn cục](../config/AGENTS.md) cùng [quy trình theo dự án](agents-workflow.md). Với UI, gửi bản xuất thiết kế hoặc ảnh đã duyệt, tái sử dụng thành phần của dự án và kiểm tra bản chạy với trình duyệt sẵn có, Chrome DevTools hoặc thiết bị đích. Đã gỡ Figma MCP và shadcn MCP khỏi Codex. Trình cài của kho không cài MCP.

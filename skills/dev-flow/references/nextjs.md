@@ -37,4 +37,4 @@ Derive exact commands from `package.json`. Run only applicable stages:
 5. Browser/E2E test for changed user journeys, hydration, navigation, browser APIs, or visual behavior.
 6. Production build for routing, server/client boundaries, configuration, middleware, bundling, or runtime changes.
 
-Expand to the monorepo-wide suite only when a shared package or contract can affect multiple consumers. Do not update snapshots blindly; inspect behavioral changes first.
+Expand to the monorepo-wide suite for required gates or broad or uncertain impact. Do not update snapshots blindly; inspect behavioral changes first.

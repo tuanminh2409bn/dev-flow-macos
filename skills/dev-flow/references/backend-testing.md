@@ -1,6 +1,6 @@
 # Backend verification
 
-Use repository commands and mandatory CI gates. Select additional checks by the failure they can reveal. For bugs reproduce the issue, confirm the intended failure, then rerun after fixing it. Use `test-driven-development` for difficult test boundaries or `debugging-and-error-recovery` for unexplained failures.
+Use repository commands and mandatory CI gates. Select additional checks by the failure they can reveal. For bugs confirm the failure where feasible, then verify the same case after the fix. Use `test-driven-development` for difficult test boundaries or `debugging-and-error-recovery` for unexplained failures.
 
 ## Select evidence by failure mode
 

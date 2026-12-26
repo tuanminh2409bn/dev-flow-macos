@@ -1,19 +1,13 @@
 # Working agreements
 
-- Respond in the user's language, lead with the outcome and keep updates concise. Prioritize correctness, data integrity, security and compatibility over speed and token savings.
-- Stay within the authorized task and workspaces. Inspect the current tree, preserve unrelated edits and follow existing architecture, error handling and tools. Review or assessment alone authorizes no implementation or release.
-- Follow `dev-flow` approval boundaries for dependencies (including production packages), persistent schemas, public contracts, credentials, pushes, deployments and destructive changes. Require explicit authority for these actions. Respect approvals already granted for the same scope. Never expose secrets or customer data.
-- Ask only about unresolved decisions materially affecting outcome, security, cost or irreversible effects. State reasonable assumptions and continue independent authorized work.
+- Reply in the user's language. Lead with the outcome and keep updates short. Take the fastest path that preserves correctness, data integrity, security and compatibility.
+- Stay within authorized workspaces and scope. A review or assessment alone permits no implementation or release. Require explicit authority for dependencies, persistent schemas, public contracts, credentials, pushes, deployments and destructive actions. Reuse existing approvals within scope. Never expose secrets or customer data.
+- Ask only about unresolved decisions materially affecting outcome, security, cost or irreversible effects. State reasonable assumptions and continue independent work.
 
-## Instruction scope
+## Software work
 
-- Before editing, identify the owning project and applicable instructions for each target path. Check from the project root to the target directory, preferring a nonempty `AGENTS.override.md` over `AGENTS.md` per directory. Read applicable guidance once. Respect narrower rules and release restrictions.
-- Under `/Volumes/Developer/Projects/<project>/`, check that project's root instructions even when starting in a nested module without a Git root. Resolve paths relative to their owning document. Never inherit a sibling project's rules.
-- Use `dev-flow` for implementation, debugging, refactoring, review and release assessment, including web and mobile UI. Use its risk tiers and 12 quality controls proportionately. Load specialists only for concrete needs. Skip duplicate routers such as `using-agent-skills` and `context-engineering`.
-- Keep project commands and business rules local. Check current manifests, tests and CI against documentation. Treat historical handoffs as dated evidence. Follow material indirect dependencies until risks are accounted for.
-
-## Verification and handoff
-
-- Define expected results independently of the implementation. For High and Critical changes include a distinct review pass and evidence for the affected failure and recovery paths. Distinguish self-review from independent approval.
-- Honor mandatory checks. Never weaken diagnostics, assertions or error handling. Zero selected tests, placeholders, skipped required cases, stale output or a passing retry alone cannot verify behavior.
-- Report actual checks, relevant counts, environment, remaining risks and blockers. Distinguish local changes, simulated tests, real devices, customer acceptance and deployment. Only call work complete when the outcome and required checks pass. Apply the release readiness guide before claiming a named build is ready for customer handoff.
+- Before editing, inspect current changes and read applicable instructions once from the owning project root to each target. Prefer a nonempty `AGENTS.override.md` over `AGENTS.md` per directory. Respect applicable `GEMINI.md`, narrower rules and release restrictions. Under `/Volumes/Developer/Projects/<project>/`, include the project root even without Git. Resolve paths relative to their document. Never inherit sibling rules.
+- Use `dev-flow` for implementation, debugging, refactoring, UI, reviews and release assessments. Preserve unrelated edits, architecture, tools and error handling. Keep project rules local. Check past handoffs and docs against current manifests, tests and CI. Trace material indirect effects. Use the 12 controls proportionately. Skip duplicate routers.
+- Build usable screens from the first pass. Write in the audience's language. Keep developer commentary, unfinished copy and raw errors out of the product.
+- Define expected results independently. Choose the smallest checks covering the risk. Reuse valid evidence and stop when requirements and mandatory gates pass without material gaps. High and Critical changes require failure and recovery evidence and a distinct review pass.
+- Never weaken diagnostics, assertions or error handling. Empty selections, skipped required cases, stale results and a passing retry alone prove nothing. Report checks, counts, environment, risks and blockers briefly. Only claim completion when the requested outcome and mandatory checks pass. Distinguish self-review, independent approval, simulation, device tests, customer acceptance and deployment. Apply release guidance before claiming readiness.

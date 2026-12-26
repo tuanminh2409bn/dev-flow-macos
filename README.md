@@ -4,7 +4,9 @@ Personal development workflow with `dev-flow` for implementation and verificatio
 
 Start with the [AGENTS.md workflow and project templates](docs/agents-workflow.md). The global defaults prioritize business correctness, data integrity and compatibility. The project supplies its own runtime, test commands, critical behaviors and release restrictions.
 
-The [Mac mini M4 UI record](docs/mac-mini-ui.md) distinguishes the current Codex workflow from the earlier two-host setup.
+Choose the smallest check that can catch each credible failure. Reuse current evidence and stop once the requested behavior, required checks and material risks are covered. Reserve release verification for an actual candidate or readiness assessment.
+
+Use customer-facing wording and working actions from the first screen. Keep mock data, raw errors and implementation notes out of the shipped UI. See the [UI guide](skills/dev-flow/references/ui-ux.md) and [Mac mini setup notes](docs/mac-mini-ui.md).
 
 This installer targets **Codex** and **Google Antigravity App/IDE** on macOS. Antigravity CLI has a separate configuration layout and is not installed by `--antigravity`.
 
@@ -70,6 +72,10 @@ To avoid downloading twice, use an existing Git checkout at the exact locked com
 
 The source checkout's uncommitted and untracked files are not packaged. A different HEAD is rejected. Specialist registration for Codex uses its active config directory; custom destinations are intended for isolated core checks, not another Codex profile's plugin installation.
 
+## Shared skills on one Mac
+
+If both hosts already share `dev-flow` and `product-ui-ux`, update their source once with the Codex installer. The default Antigravity installer creates separate local copies. See [shared configuration](docs/mac-mini-ui.md#shared-skills) for the manifest and how to avoid shadowing the shared files.
+
 ## Verify and update
 
 ```bash
@@ -82,7 +88,7 @@ Doctor verifies the three core skills, active global guidance and the managed sp
 
 After installation, open a new chat so global guidance is rebuilt. If a new plugin does not appear, restart the host when existing work permits. In Antigravity, check **Customizations → Installed** for the three core skills, one global guidance entry, and the specialist plugin if installed. In Codex, inspect `/skills` or the skill selector and `codex plugin list`. Doctor checks files and registration. The host's skill selector confirms discovery, and a real task tests behavior.
 
-To update, run `git pull --ff-only` in this repository and repeat the install commands for **each** host you use. Include `--with-specialists` when updating the managed bundle, then run doctor. Preserve and review any guidance proposals. Do not overwrite an entire config file to restore one plugin.
+For separate installations, run `git pull --ff-only` in this repository and repeat the install commands for **each** host you use. Include `--with-specialists` when updating the managed bundle, then run doctor. Preserve and review any guidance proposals. Do not overwrite an entire config file to restore one plugin.
 
 ## Quality and backend workflow
 

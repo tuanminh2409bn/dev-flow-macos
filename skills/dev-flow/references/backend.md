@@ -1,6 +1,6 @@
 # Backend services
 
-Trace one affected path from entry point through validation, caller identity, business rules and storage to the response or event. Check the nearest equivalent handler and its tests. Keep the project's existing layers, error model and dependency wiring. In a monorepo follow only direct consumers unless a shared contract changes.
+Trace one affected path from entry point through validation, caller identity, business rules and storage to the response or event. Check the nearest equivalent handler and its tests. Keep the project's existing layers, error model and dependency wiring. Follow material indirect effects, including jobs and events, even when signatures are unchanged.
 
 State the observable outcome and what must remain true on failure. For example, a rejected order must leave stock unchanged. For a review, inspect evidence and report findings without modifying code.
 
@@ -22,4 +22,4 @@ Read only the matching guidance. Combine topics when risks overlap. Skip topics 
 
 Prefer project scripts, local tools and isolated test services. Check the resolved environment before mutating data or sending events. Keep external calls in approved sandboxes or use existing fakes. Use [specialists](specialists.md) only for unresolved decisions.
 
-Run the closest meaningful check, then cover affected boundaries and required gates. For service wiring changes, boot the local service or worker and exercise the affected path. Report observed results, persistent effects and any untested dependencies separately.
+Choose checks that cover affected boundaries and required gates without duplicating evidence. For service wiring changes, boot the local service or worker and exercise the affected path. Report observed results, persistent effects and any untested dependencies separately.

@@ -39,6 +39,6 @@ Use existing scripts when available. Otherwise select the smallest applicable pr
 3. A focused unit, widget, or golden test covering the changed behavior.
 4. The affected package's test suite for shared logic or cross-feature changes.
 5. An integration or runtime smoke test for navigation, plugins, platform channels, persistence, networking, or lifecycle behavior.
-6. Build only affected targets: web, Android, iOS, macOS, Windows, or Linux. Do not build every platform by default.
+6. Build affected targets when required or when the existing run leaves build or packaging risk unverified.
 
 For material Flutter Web visual, navigation or interaction changes, exercise the rendered build in an available target browser per [Web and Mobile UI](ui-ux.md). Check affected browser behaviors such as refresh, focus and file transfers. If blocked, report browser verification as pending even when widget tests pass.

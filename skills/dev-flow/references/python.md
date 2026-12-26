@@ -35,6 +35,6 @@ Derive exact commands from project configuration. Run only applicable stages:
 3. Typecheck for the affected package.
 4. Relevant package or integration tests for shared code, I/O, databases, queues, or external APIs.
 5. Import, CLI, server, worker, or packaging smoke test when entry points or distribution behavior changed.
-6. Full suite only when a shared contract, fixture, plugin, or core utility has broad consumers.
+6. Full suite when required or when impact is broad or uncertain.
 
 Do not weaken assertions, delete tests, hide warnings, or add blanket ignores to make verification green.

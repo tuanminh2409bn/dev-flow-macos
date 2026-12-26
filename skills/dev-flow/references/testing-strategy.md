@@ -5,7 +5,7 @@ Choose checks by the defect they could detect. Derive commands, filters, fixture
 ## Establish the expected result independently
 
 1. Derive expected values from approved examples, explicit rules, known reference data or independent calculations. Avoid reproducing the production algorithm in test code. For a behavior-preserving refactor, characterize the existing behavior before changing it.
-2. For a bug or important new rule, exercise the intended condition before the fix. Confirm the failure comes from the disputed outcome rather than missing setup, imports or connectivity. Then rerun the same check after implementation. Keep regression tests when supported.
+2. For a bug or important new rule, exercise the intended condition before the fix where feasible. Use a reliable existing reproduction or explain limits if blocked. Confirm the failure comes from the disputed outcome rather than missing setup, imports or connectivity. Then rerun the same check after implementation. Keep regression tests when supported.
 3. Select representative partitions and boundaries. Include just below, at and above a limit, invalid or absent values, rounding ties, time cutoffs, role changes or state transitions where relevant. For broad input spaces consider deterministic property tests with existing tools. Retain the failing example or seed.
 4. Check externally visible results and durable side effects. For a denial assert any protected state is unchanged. For a retry check the count of persisted operations. Await asynchronous assertions and verify completion.
 
@@ -23,7 +23,7 @@ For a changed critical customer journey exercise the integrated path including a
 
 ## Regression and credibility
 
-- Run the focused check, then prior regressions and affected consumers. Expand to the full relevant suite when coupling is broad, impact is uncertain or policy requires it. Include a previously working neighboring flow.
+- Cover the changed behavior, relevant regressions and affected consumers together when possible. Reuse matching evidence. Expand to the full relevant suite when coupling is broad, impact is uncertain or policy requires it. Include neighboring flows where the changed path can affect them.
 - Confirm the intended cases were selected and executed. Inspect exit status, collected, passed, failed, skipped, disabled, expected failures and retries where available. For example, a runner can print `OK` after discovering zero tests. A filter matching zero cases, a stale report or a skipped required scenario leaves that claim unverified.
 - Challenge critical assertions with a known counterexample or pre-fix run. Where justified, use existing mutation tools in an isolated copy. Never mutate the user's working tree for a negative control. Investigate tests that survive a relevant defect.
 - Investigate intermittent failures. Preserve the first failure and report inconsistent results. A successful retry alone cannot clear them. Review snapshot changes against the approved behavior and keep diagnostics intact.

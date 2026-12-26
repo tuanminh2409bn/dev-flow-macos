@@ -1,31 +1,21 @@
-# Web and Mobile UI
+# Web and mobile UI
 
-Identify the screen, the primary user action, and the target platform. Read the nearest comparable screen and its components, theme tokens, assets, and interaction patterns. Follow any design guidance maintained in the repo, such as `DESIGN.md`. For an implementation request, treat the approved reference as authoritative for visible design decisions. Raise conflicts that materially affect usability, accessibility, or fidelity.
+For new screens and redesigns use `product-ui-ux` for the user journey and screen states. If already active, continue here without restarting discovery. Reuse the closest screen, design system, localization, assets and project guidance such as `DESIGN.md`.
 
-## Work from the available design
+## Build the actual experience
 
-- **Design export, mockup or screenshot.** Match supplied variants and assets to existing components. Ask for an export only if the reference is inaccessible and the missing visual detail blocks the task. Record the visible hierarchy, type scale, spacing, color, and assets. Infer flexible layout and interaction using the project's patterns. State material assumptions about fonts, dimensions, undisplayed breakpoints, or states. Use authorized source assets when available and flag meaningful substitutions.
-- **Design direction is open.** Establish a direction that fits the product and existing visual language. Honor an explicit choice. Otherwise select at most one visual design skill by the main decision still open. Skip this step when the reference or existing system already resolves it.
-  - **Anthropic `frontend-design`** is the default for original web screens that need visual direction, hierarchy, typography, and layout.
-  - **`ui-ux-pro-max`** fits work that needs a new palette, type scale, design tokens, or UX patterns for a web or mobile product. Keep established project tokens unless a redesign calls for changing them.
-  - **`design-taste-frontend`** fits brand-led landing pages and marketing websites where art direction, imagery, and page rhythm are central.
+- Use the audience's language from the first render. Name actions by outcome. Omit labels about implementation, framework, API, environment or development progress. Show a technical term only where the intended user needs it for the task.
+- Write useful empty states and errors. For an empty address book, “Chưa có địa chỉ” and “Thêm địa chỉ” are enough. For a failed read, offer “Không tải được danh sách” and a working “Thử lại”. Keep raw errors, status codes and traces in safe diagnostics. Never present a failed load as an empty list.
+- Connect controls to real navigation, permissions and data. Preserve user input on failure where safe. For uncertain writes show how to check the result before retrying. Keep fixtures in isolated tests or previews. If integration is blocked, use an honest unavailable state and report the gap. Never simulate success in production.
+- Match approved designs, variants and assets. Use established patterns for unseen states. Flag material conflicts or substitutions. For redesigns capture a baseline when runnable and compare with the same content, viewport, state and theme.
+- If visual direction remains open, use at most one available design skill. Choose `frontend-design` for original web layouts, `ui-ux-pro-max` for new design systems or `design-taste-frontend` for brand-led pages. Use `impeccable` for a requested critique or a specific unresolved polish issue.
 
-For a redesign, capture the original screen before editing when runnable. For comparisons, keep the viewport, content, state and theme consistent. Use the project’s visual regression tests when available and inspect differences before updating any baselines.
+## Verify once per affected outcome
 
-## Implement the interaction
+Reuse existing rendered tests or inspect the running screen with available browser tools, simulator or device. A single interaction can verify layout, wording and behavior together. Check the final result against the design, including focus, readable labels, contrast, wrapping and clipping. Inspect differences before changing visual baselines.
 
-Use `frontend-ui-engineering` for complex web component or state work where available, or a specialist for the relevant native platform when it adds stack-specific guidance.
+- For copy or local styling, inspect the changed state at the relevant size. For interaction changes, exercise the main action and affected states, including meaningful recovery. Review visible and accessible text for leftover placeholders, internal jargon and raw errors.
+- On web, use semantic controls and check keyboard navigation and focus for changed controls. For responsive changes cover narrow and wide layouts plus affected breakpoints. Use developer tools for specific diagnostics.
+- On mobile, check relevant safe areas, text scaling, touch targets, accessibility labels, keyboard and navigation. Respect reduced motion. Exercise affected platform-specific behavior on each available target. Identify missing coverage.
 
-- Reuse the existing component library, tokens, fonts, and icons. Build the screen with the framework's layout primitives so it can reflow as content or the viewport changes.
-- Make hierarchy and the primary action clear. Preserve recognizable controls and readable text. Cover the states that affect the user journey, such as loading, empty results, errors and recovery, or disabled actions. Use the project's navigation and data contracts.
-- Check contrast and meaningful labels. For web, use semantic controls and verify keyboard navigation and visible focus. For mobile, use platform accessibility labels, respect safe areas and text scaling, and account for touch targets and the on-screen keyboard where relevant. Respect reduced-motion settings for meaningful animation.
-
-## Verify the rendered result
-
-Run the project's available checks. Render the affected screen with tools already available and compare it to the source design. Compare at the reference size with comparable content where possible. Check hierarchy, type, spacing, alignment, assets, and unexpected clipping. Correct significant differences and recheck the changed screen.
-
-- **Web.** Start with the Codex browser when available. Use Chrome DevTools for precise emulation, CSS, console or network diagnostics, or use the project's browser tests and screenshots if interactive tools are unavailable. Check the target viewport first. For responsive changes, cover narrow and wide layouts and any affected breakpoint. Prefer project sizes. Examples in CSS pixels include 375×812 or 390×844 for phones, 768×1024 for tablets, 1366×768 or 1440×900 for desktop and 1920×1080 for wide layouts. Select only relevant sizes. Check overflow, wrapping, and obscured controls. Exercise the primary action and affected states, including keyboard and focus for changed controls.
-- **Mobile.** Use the project's simulator, emulator, or test device. Exercise the primary flow and the affected navigation and input states. Check layout on a representative small screen and at larger text sizes where relevant. For a cross-platform change, test each affected platform that is available and name the ones still pending.
-- For a web redesign or a requested polish pass, use **`impeccable`** when available to critique or refine a specific rendered screen or component. Recheck applicable design references and project tokens after changes.
-
-Report the screens, viewport or device, and states actually checked. Include screenshot paths when captured and call out material deviations, assumptions, or checks still pending.
+Report actual screen, viewport or device, states checked, material deviations and remaining limits. Include screenshot paths if captured.
